@@ -1,9 +1,9 @@
 import os
-import shutil
+import re
 import time
 from contextlib import suppress
 from pathlib import Path
-from subprocess import PIPE, STDOUT, Popen, TimeoutExpired  # nosec B404
+from subprocess import PIPE, STDOUT, Popen, TimeoutExpired, run  # nosec B404
 from tempfile import TemporaryDirectory, TemporaryFile
 from uuid import uuid4
 
@@ -11,6 +11,25 @@ import pytest
 import requests
 
 from ru.hse.client.Client import Client
+
+
+def _find_java() -> Path:
+    name = "java.exe" if os.name == "nt" else "java"
+    directories = [Path(path) for path in os.get_exec_path() if path]
+    if java_home := os.getenv("JAVA_HOME"):
+        directories.insert(0, Path(java_home) / "bin")
+    for directory in directories:
+        java = directory / name
+        if not java.is_absolute() or not java.is_file():
+            continue
+        with suppress(OSError, TimeoutExpired):
+            result = run(  # nosec B603
+                [java, "-version"], stdout=PIPE, stderr=STDOUT, text=True, timeout=5
+            )
+            version = re.search(r'version "(\d+)', result.stdout)
+            if result.returncode == 0 and version and int(version[1]) >= 17:
+                return java
+    pytest.fail("Set JAVA_HOME to a JDK 17+ installation for the system tests")
 
 
 def _wait_for_server(process: Popen, timeout: float = 15) -> None:
@@ -37,16 +56,11 @@ class TestServerClientSystem:
             return
 
         jar = Path(__file__).resolve().parents[4] / "server" / "HomeTask04Java.jar"
-        java_home = os.getenv("JAVA_HOME")
-        java_name = "java.exe" if os.name == "nt" else "java"
-        java = Path(java_home) / "bin" / java_name if java_home else java_name
-        executable = shutil.which(java)
-        if executable is None:
-            pytest.fail("Java 17+ is required for the system tests")
+        java = _find_java()
 
         with TemporaryDirectory() as run_dir, TemporaryFile() as log:
             with Popen(  # nosec B603
-                [executable, "-jar", str(jar)],
+                [java, "-jar", str(jar)],
                 cwd=run_dir,
                 stdin=PIPE,
                 stdout=log,
@@ -58,7 +72,10 @@ class TestServerClientSystem:
                     yield
                 except RuntimeError as error:
                     log.seek(0)
-                    pytest.fail(f"{error}\n{log.read().decode(errors='replace')}")
+                    pytest.fail(
+                        f"{error}. Use JDK 17+ (JAVA_HOME).\n"
+                        f"{log.read().decode(errors='replace')}"
+                    )
                 finally:
                     if process.poll() is None:
                         try:

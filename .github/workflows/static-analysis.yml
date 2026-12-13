@@ -9,6 +9,8 @@ jobs:
   checks:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      PYTHONUTF8: '1'
     steps:
       - uses: actions/checkout@v6
         with:
@@ -21,11 +23,45 @@ jobs:
           distribution: temurin
           java-version: '17'
       - name: Install dependencies
-        run: python -m pip install -r requirements-ci.txt
-      - name: Run analyzers and tests in order
-        env:
-          PYTHONUTF8: '1'
-        run: python .github/run-qa.py
+        id: prepare
+        run: |
+          python -m pip install -r requirements-ci.txt
+          printf '# Статический анализ и тесты\n\n' > static-analysis.md
+      - name: Black
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: >-
+          python .github/run-check.py Black python -m black --quiet --check --diff
+          src tests vulture_whitelist.py .github/run-check.py
+      - name: Flake8
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: python .github/run-check.py Flake8 python -m flake8 src --extend-ignore=CCR001
+      - name: Cognitive complexity
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: >-
+          python .github/run-check.py 'Когнитивная сложность' python -m flake8 src
+          --select=CCR001 --max-cognitive-complexity=7
+      - name: Pyrefly
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: >-
+          python .github/run-check.py Pyrefly pyrefly check --config pyrefly.toml
+          --python-interpreter-path "$(command -v python)"
+      - name: Vulture
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: python .github/run-check.py Vulture python -m vulture src vulture_whitelist.py
+      - name: Bandit
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: python .github/run-check.py Bandit python -m bandit -r src
+      - name: pytest
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: python .github/run-check.py pytest python -m pytest -ra --tb=short
+      - name: Vulture tests
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: >-
+          python .github/run-check.py 'Vulture — тесты' python -m vulture tests
+          vulture_whitelist.py --ignore-decorators=@pytest.fixture
+      - name: Bandit tests
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: python .github/run-check.py 'Bandit — тесты' python -m bandit -r tests -s B101
       - name: Publish report in the run summary
         if: ${{ !cancelled() && hashFiles('static-analysis.md') != '' }}
         run: cat static-analysis.md >> "$GITHUB_STEP_SUMMARY"

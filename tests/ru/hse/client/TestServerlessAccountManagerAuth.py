@@ -1,3 +1,4 @@
+from uuid import uuid4
 import pytest
 from unittest import mock
 
@@ -16,7 +17,7 @@ class TestServerlessAccountManagerAuth:
     def test_login_success(self):
         # arrange
         correct_login = "user"
-        correct_password = "somePassword"
+        correct_password = uuid4().hex
         correct_session = 1
 
         # record
@@ -40,7 +41,7 @@ class TestServerlessAccountManagerAuth:
     def test_call_login_invalid_credentials(self):
         # arrange
         correct_login = "user"
-        incorrect_password = "wrongPassword"  # Исправлено: должно отличаться от корректного пароля в коде Java (в оригинале оба были somePassword)
+        incorrect_password = uuid4().hex
 
         # record
         self.auth_source.login.return_value = OperationResponse(
@@ -83,7 +84,7 @@ class TestServerlessAccountManagerAuth:
     def test_call_login_already_logged_remote(self):
         # arrange
         correct_login = "user"
-        incorrect_password = "somePassword"
+        incorrect_password = uuid4().hex
         correct_session = 1
 
         # record
@@ -117,7 +118,7 @@ class TestServerlessAccountManagerAuth:
     def test_call_login_already_logged_local(self):
         # arrange
         correct_login = "user"
-        incorrect_password = "somePassword"
+        incorrect_password = uuid4().hex
         correct_session = 1
 
         # record
@@ -158,7 +159,7 @@ class TestServerlessAccountManagerAuth:
     def test_logout_success(self):
         # arrange
         correct_login = "user"
-        correct_password = "somePassword"
+        correct_password = uuid4().hex
         correct_session = 1
 
         # record
@@ -187,7 +188,7 @@ class TestServerlessAccountManagerAuth:
     def test_logout_not_logged_remote(self):
         # arrange
         correct_login = "user"
-        correct_password = "somePassword"
+        correct_password = uuid4().hex
         correct_session = 1
 
         # record
@@ -226,7 +227,7 @@ class TestServerlessAccountManagerAuth:
     def test_logout_not_logged_local(self):
         # arrange
         correct_login = "user"
-        correct_password = "somePassword"
+        correct_password = uuid4().hex
         correct_session = 1
 
         # record
@@ -408,7 +409,7 @@ class TestServerlessAccountManagerAuth:
     def test_logout_incorrect_session(self):
         # arrange
         correct_login = "user"
-        correct_password = "somePassword"
+        correct_password = uuid4().hex
         correct_session = 1
         incorrect_session = 9
 

@@ -1,3 +1,4 @@
+from uuid import uuid4
 import pytest
 from unittest import mock
 
@@ -17,7 +18,7 @@ class TestServerlessClientIntegrationAuth:
     def test_client_login_correct_success(self):
         # arrange
         correct_login = "someLogin"
-        correct_password = "somePassword"
+        correct_password = uuid4().hex
         session_id = 1
 
         # record
@@ -48,7 +49,7 @@ class TestServerlessClientIntegrationAuth:
     def test_client_login_exceptions(self, exception_code):
         # arrange
         correct_login = "someLogin"
-        correct_password = "somePassword"
+        correct_password = uuid4().hex
         session_id = 1
 
         # record
@@ -73,7 +74,7 @@ class TestServerlessClientIntegrationAuth:
     def test_client_logout_login_correct_success(self):
         # arrange
         correct_login = "someLogin"
-        correct_password = "somePassword"
+        correct_password = uuid4().hex
         session_id = 1
 
         # record
@@ -103,7 +104,7 @@ class TestServerlessClientIntegrationAuth:
     def test_client_login_login_already_logged(self):
         # arrange
         correct_login = "someLogin"
-        correct_password = "somePassword"
+        correct_password = uuid4().hex
         session_id = 1
 
         # record
@@ -134,7 +135,7 @@ class TestServerlessClientIntegrationAuth:
     def test_client_logout_not_logged_remote(self):
         # arrange
         correct_login = "someLogin"
-        correct_password = "somePassword"
+        correct_password = uuid4().hex
         session_id = 1
 
         # record
@@ -192,7 +193,7 @@ class TestServerlessClientIntegrationAuth:
     def test_client_logout_logged_success(self):
         # arrange
         correct_login = "someLogin"
-        correct_password = "somePassword"
+        correct_password = uuid4().hex
         session_id = 1
 
         # record
@@ -223,7 +224,7 @@ class TestServerlessClientIntegrationAuth:
     def test_client_logout_exceptions(self, exception_code):
         # arrange
         correct_login = "someLogin"
-        correct_password = "somePassword"
+        correct_password = uuid4().hex
         session_id = 1
 
         # record
@@ -254,7 +255,7 @@ class TestServerlessClientIntegrationAuth:
     def test_client_double_logout_logged_success(self):
         # arrange
         correct_login = "someLogin"
-        correct_password = "somePassword"
+        correct_password = uuid4().hex
         session_id = 1
 
         # record

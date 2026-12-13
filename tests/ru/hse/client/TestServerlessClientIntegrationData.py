@@ -1,3 +1,4 @@
+from uuid import uuid4
 import pytest
 from unittest import mock
 
@@ -16,7 +17,7 @@ class TestServerlessClientIntegrationData:
     def test_client_get_balance_correct_success(self):
         # arrange
         correct_login = "someLogin"
-        correct_password = "somePassword"
+        correct_password = uuid4().hex
         session_id = 1
         start_balance = 0.0
 
@@ -43,7 +44,7 @@ class TestServerlessClientIntegrationData:
     def test_client_get_balance_local_not_logged_exceptions(self):
         # arrange
         correct_login = "someLogin"
-        correct_password = "somePassword"
+        correct_password = uuid4().hex
         session_id = 1
         start_balance = 0.0
 
@@ -91,7 +92,7 @@ class TestServerlessClientIntegrationData:
     def test_client_get_balance_exceptions(self, exception_code):
         # arrange
         correct_login = "someLogin"
-        correct_password = "somePassword"
+        correct_password = uuid4().hex
         session_id = 1
         start_balance = 0.0
 
@@ -130,7 +131,7 @@ class TestServerlessClientIntegrationData:
     def test_client_deposit_correct_success(self):
         # arrange
         correct_login = "someLogin"
-        correct_password = "somePassword"
+        correct_password = uuid4().hex
         session_id = 1
         delta_correct_deposit = 100.0
 
@@ -157,7 +158,7 @@ class TestServerlessClientIntegrationData:
     def test_client_deposit_correct_get_balance_test_success(self):
         # arrange
         correct_login = "someLogin"
-        correct_password = "somePassword"
+        correct_password = uuid4().hex
         session_id = 1
         delta_correct_deposit = 100.0
 
@@ -188,7 +189,7 @@ class TestServerlessClientIntegrationData:
     def test_client_deposit_local_not_logged_exception(self):
         # arrange
         correct_login = "someLogin"
-        correct_password = "somePassword"
+        correct_password = uuid4().hex
         session_id = 1
         delta_correct_deposit = 100.0
 
@@ -228,7 +229,7 @@ class TestServerlessClientIntegrationData:
     def test_client_deposit_not_logged_exception_get_balance(self):
         # arrange
         correct_login = "someLogin"
-        correct_password = "somePassword"
+        correct_password = uuid4().hex
         session_id = 1
         start_balance = 0.0
         delta_correct_deposit = 100.0
@@ -281,7 +282,7 @@ class TestServerlessClientIntegrationData:
     def test_client_deposit_exceptions(self, exception_code):
         # arrange
         correct_login = "someLogin"
-        correct_password = "somePassword"
+        correct_password = uuid4().hex
         session_id = 1
         delta_correct_deposit = 100.0
 
@@ -318,7 +319,7 @@ class TestServerlessClientIntegrationData:
     def test_client_deposit_exceptions_get_balance(self, exception_code):
         # arrange
         correct_login = "someLogin"
-        correct_password = "somePassword"
+        correct_password = uuid4().hex
         session_id = 1
         start_balance = 0.0
         delta_correct_deposit = 100.0
@@ -357,7 +358,7 @@ class TestServerlessClientIntegrationData:
     def test_withdraw_no_money(self):
         # arrange
         correct_login = "someLogin"
-        correct_password = "somePassword"
+        correct_password = uuid4().hex
         session_id = 1
         more_balance_withdraw = 100.0
         initial_balance = 50.0
@@ -393,7 +394,7 @@ class TestServerlessClientIntegrationData:
     def test_withdraw_successful(self):
         # arrange
         correct_login = "someLogin"
-        correct_password = "somePassword"
+        correct_password = uuid4().hex
         session_id = 1
         deposit_amount = 500.0
         withdraw_amount = 200.0
@@ -425,7 +426,7 @@ class TestServerlessClientIntegrationData:
     def test_withdraw_correct_balance_success(self):
         # arrange
         correct_login = "someLogin"
-        correct_password = "somePassword"
+        correct_password = uuid4().hex
         session_id = 1
         delta_withdraw = 100.0
         delta_deposit = 100.0
@@ -461,7 +462,7 @@ class TestServerlessClientIntegrationData:
     def test_withdraw_not_logged_exception(self):
         # arrange
         correct_login = "someLogin"
-        correct_password = "somePassword"
+        correct_password = uuid4().hex
         session_id = 1
         delta_withdraw = 100.0
 
@@ -499,7 +500,7 @@ class TestServerlessClientIntegrationData:
     def test_withdraw_not_logged_get_balance(self):
         # arrange
         correct_login = "someLogin"
-        correct_password = "somePassword"
+        correct_password = uuid4().hex
         session_id = 1
         start_balance = 0.0
         delta_withdraw = 100.0
@@ -550,7 +551,7 @@ class TestServerlessClientIntegrationData:
     def test_client_withdraw_exceptions(self, exception_code):
         # arrange
         correct_login = "someLogin"
-        correct_password = "somePassword"
+        correct_password = uuid4().hex
         session_id = 1
         delta_correct_withdraw = 100.0
 
@@ -590,7 +591,7 @@ class TestServerlessClientIntegrationData:
     def test_client_withdraw_exceptions_get_balance(self, exception_code):
         # arrange
         correct_login = "someLogin"
-        correct_password = "somePassword"
+        correct_password = uuid4().hex
         session_id = 1
         start_balance = 0.0
         delta_correct_withdraw = 100.0

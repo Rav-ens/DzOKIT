@@ -8,11 +8,11 @@
 
 ```text
 src/ru/__init__.py
-All done! ✨ 🍰 ✨
+All done!
 1 file would be left unchanged.
 
 src/ru/hse/__init__.py
-All done! ✨ 🍰 ✨
+All done!
 1 file would be left unchanged.
 
 src/ru/hse/Account.py
@@ -29,22 +29,22 @@ src/ru/hse/Account.py
 +        self.storage = accounts_data
 would reformat src\ru\hse\Account.py
 
-Oh no! 💥 💔 💥
+Oh no!
 1 file would be reformatted.
 
 src/ru/hse/client/__init__.py
-All done! ✨ 🍰 ✨
+All done!
 1 file would be left unchanged.
 
 src/ru/hse/client/__pycache__/__init__.py
-All done! ✨ 🍰 ✨
+All done!
 1 file would be left unchanged.
 
 src/ru/hse/client/AccountManager.py
 error: cannot format src\ru\hse\client\AccountManager.py: cannot use --safe with this file; failed to parse source file AST: unindent does not match any outer indentation level (<unknown>, line 117)
 This could be caused by running Black with an older Python version that does not support new syntax used in your source file.
 
-Oh no! 💥 💔 💥
+Oh no!
 1 file would fail to reformat.
 
 src/ru/hse/client/ApiClient.py
@@ -203,7 +203,7 @@ src/ru/hse/client/ApiClient.py
 +            return OperationResponse(OperationResponse.UNDEFINED_ERROR, str(e))
 would reformat src\ru\hse\client\ApiClient.py
 
-Oh no! 💥 💔 💥
+Oh no!
 1 file would be reformatted.
 
 src/ru/hse/client/Client.py
@@ -283,7 +283,7 @@ src/ru/hse/client/Client.py
 +        return float("nan")
 would reformat src\ru\hse\client\Client.py
 
-Oh no! 💥 💔 💥
+Oh no!
 1 file would be reformatted.
 
 src/ru/hse/IAccountDataSource.py
@@ -300,7 +300,7 @@ src/ru/hse/IAccountDataSource.py
 +        pass
 would reformat src\ru\hse\IAccountDataSource.py
 
-Oh no! 💥 💔 💥
+Oh no!
 1 file would be reformatted.
 
 src/ru/hse/IAuthorizationSource.py
@@ -317,7 +317,7 @@ src/ru/hse/IAuthorizationSource.py
 +        pass
 would reformat src\ru\hse\IAuthorizationSource.py
 
-Oh no! 💥 💔 💥
+Oh no!
 1 file would be reformatted.
 
 src/ru/hse/OperationException.py
@@ -334,7 +334,7 @@ src/ru/hse/OperationException.py
 +        return str(self.response)
 would reformat src\ru\hse\OperationException.py
 
-Oh no! 💥 💔 💥
+Oh no!
 1 file would be reformatted.
 
 src/ru/hse/OperationResponse.py
@@ -447,7 +447,7 @@ src/ru/hse/OperationResponse.py
 +)
 would reformat src\ru\hse\OperationResponse.py
 
-Oh no! 💥 💔 💥
+Oh no!
 1 file would be reformatted.
 
 tests/ru/hse/client/TestServerClientSystem.py
@@ -509,7 +509,7 @@ tests/ru/hse/client/TestServerClientSystem.py
 +        self.client.logout(account)
 would reformat tests\ru\hse\client\TestServerClientSystem.py
 
-Oh no! 💥 💔 💥
+Oh no!
 1 file would be reformatted.
 
 tests/ru/hse/client/TestServerlessAccountManagerAuth.py
@@ -1105,7 +1105,7 @@ tests/ru/hse/client/TestServerlessAccountManagerAuth.py
 +        ), "Exception response body is not null for logout call with server answer INCORRECT SESSION"
 would reformat tests\ru\hse\client\TestServerlessAccountManagerAuth.py
 
-Oh no! 💥 💔 💥
+Oh no!
 1 file would be reformatted.
 
 tests/ru/hse/client/TestServerlessAccountModuleData.py
@@ -1590,7 +1590,7 @@ tests/ru/hse/client/TestServerlessAccountModuleData.py
 +        ), "account login is not equal to passed throw constructor"
 would reformat tests\ru\hse\client\TestServerlessAccountModuleData.py
 
-Oh no! 💥 💔 💥
+Oh no!
 1 file would be reformatted.
 
 tests/ru/hse/client/TestServerlessClientIntegrationAuth.py
@@ -2013,7 +2013,7 @@ tests/ru/hse/client/TestServerlessClientIntegrationAuth.py
 +        ), "second attempt logout causes non NOT LOGGER return code"
 would reformat tests\ru\hse\client\TestServerlessClientIntegrationAuth.py
 
-Oh no! 💥 💔 💥
+Oh no!
 1 file would be reformatted.
 
 tests/ru/hse/client/TestServerlessClientIntegrationData.py
@@ -2852,7 +2852,7 @@ tests/ru/hse/client/TestServerlessClientIntegrationData.py
 +        ), "After not logged withdraw the balance was changed"
 would reformat tests\ru\hse\client\TestServerlessClientIntegrationData.py
 
-Oh no! 💥 💔 💥
+Oh no!
 1 file would be reformatted.
 ```
 
